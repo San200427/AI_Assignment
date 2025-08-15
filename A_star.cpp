@@ -9,9 +9,6 @@ int oracle(const map<string, vector<pair<string, int>>>& graph,
                     int accumulated) 
 {
     if (current == goal) {
-        cout << "[Oracle Path] ";
-        for (auto& node : path) cout << node << " ";
-        cout << "| Cost: " << accumulated << "\n";
         return accumulated;
     }
 
@@ -54,8 +51,11 @@ int a_star_pathfind(const map<string, vector<pair<string, int>>>& graph,
             if (g < min_found_cost) {
                 min_found_cost = g;
                 cout << "[A* Path] ";
-                for (auto& step : path) cout << step << " ";
-                cout << "| Cost: " << g << "\n";
+                for (size_t i = 0; i < path.size(); ++i) {
+                    cout << path[i];
+                    if (i != path.size() - 1) cout << "->";
+                }
+                cout << " | Cost: " << g << "\n";
             }
             continue;
         }

@@ -1,7 +1,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Oracle function for weighted graph with string nodes
+// Oracle 
 int oracle(const map<string, vector<pair<string, int>>>& graph,
            const string& start,
            const string& goal,
@@ -34,7 +34,6 @@ int oracle(const map<string, vector<pair<string, int>>>& graph,
 int main() {
     map<string, vector<pair<string, int>>> graph;
 
-    // Add weighted edges
     graph["A"].push_back({"B", 2});
     graph["B"].push_back({"C", 3});
     graph["A"].push_back({"D", 6});

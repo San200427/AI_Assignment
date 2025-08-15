@@ -7,7 +7,7 @@
 
 using namespace std;
 
-// Breadth First Search (BFS) without history
+// Breadth First Search 
 bool breadthFirstSearch(
     const map<string, vector<string>> &graph,
     const string &start,
@@ -16,7 +16,6 @@ bool breadthFirstSearch(
 ) {
     queue<vector<string>> pathsToExplore;
 
-    // Start with the initial path
     pathsToExplore.push({start});
 
     while (!pathsToExplore.empty()) {
@@ -25,7 +24,6 @@ bool breadthFirstSearch(
 
         string currentNode = currentPath.back();
 
-        // If goal reached, terminate
         if (currentNode == goal) {
             finalPath = currentPath;
             return true;
@@ -35,11 +33,9 @@ bool breadthFirstSearch(
         if (it != graph.end()) {
             vector<string> neighbors = it->second;
 
-            // Sort lexicographically for tie-breaking
             sort(neighbors.begin(), neighbors.end());
 
             for (const string &neighbor : neighbors) {
-                // Check if the neighbor is already in the current path (avoid cycles)
                 if (find(currentPath.begin(), currentPath.end(), neighbor) == currentPath.end()) {
                     vector<string> newPath = currentPath;
                     newPath.push_back(neighbor);

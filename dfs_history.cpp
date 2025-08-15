@@ -2,37 +2,36 @@
 #include <map>
 #include <vector>
 #include <string>
+#include <set>
 #include <algorithm>
 
 using namespace std;
 
-// Depth First Search (DFS) 
+// Depth First Search (DFS) with history
 bool depthFirstSearch(
     const map<string, vector<string>> &graph,
     const string &start,
     const string &goal,
-    vector<string> &currentPath
+    vector<string> &currentPath,
+    set<string> &visitedNodes
 ) {
-    currentPath.push_back(start);  // Add current node to path
+    currentPath.push_back(start);
+    visitedNodes.insert(start);
 
-    // Return true if goal is reached
     if (start == goal) {
-        return true;
+        return true; 
     }
 
     auto it = graph.find(start);
     if (it != graph.end()) {
         vector<string> neighbors = it->second;
 
-        // Sort neighbors lexicographically for tiebreaks
         sort(neighbors.begin(), neighbors.end());
 
         for (size_t i = 0; i < neighbors.size(); i++) {
             string neighbor = neighbors[i];
-
-            // Check if the neighbor is already in the path to avoid infinte loop
-            if (find(currentPath.begin(), currentPath.end(), neighbor) == currentPath.end()) {
-                bool found = depthFirstSearch(graph, neighbor, goal, currentPath);
+            if (visitedNodes.find(neighbor) == visitedNodes.end()) {
+                bool found = depthFirstSearch(graph, neighbor, goal, currentPath, visitedNodes);
                 if (found) {
                     return true;
                 }
@@ -40,7 +39,6 @@ bool depthFirstSearch(
         }
     }
 
-    //remove the current node from path
     currentPath.pop_back();
     return false;
 }
@@ -58,8 +56,9 @@ int main() {
     };
 
     vector<string> foundPath;
+    set<string> visitedSet;
 
-    bool pathExists = depthFirstSearch(graphSimple, "A", "H", foundPath);
+    bool pathExists = depthFirstSearch(graphSimple, "A", "H", foundPath, visitedSet);
 
     if (pathExists) {
         cout << "Path from A to H: ";

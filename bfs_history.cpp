@@ -18,7 +18,6 @@ bool breadthFirstSearch(
     queue<vector<string>> pathsToExplore;
     set<string> visitedNodes;
 
-    // Start with the initial path
     pathsToExplore.push({start});
 
     while (!pathsToExplore.empty()) {
@@ -27,7 +26,6 @@ bool breadthFirstSearch(
 
         string currentNode = currentPath.back();
 
-        // If goal reached terminate
         if (currentNode == goal) {
             finalPath = currentPath;
             return true;
@@ -40,7 +38,6 @@ bool breadthFirstSearch(
             if (it != graph.end()) {
                 vector<string> neighbors = it->second;
 
-                // Sort lexicographically for tie-breaking
                 sort(neighbors.begin(), neighbors.end());
 
                 for (const string &neighbor : neighbors) {

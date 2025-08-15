@@ -3,7 +3,7 @@
 #include <vector>
 #include <string>
 #include <set>
-#include <algorithm> // for sort()
+#include <algorithm> 
 
 using namespace std;
 
@@ -16,23 +16,19 @@ void britishMuseumSearch(
     set<string> visitedNodes,
     vector<vector<string>> &allPaths
 ) {
-    //if current path is empty, try again from start
     if (currentPath.empty()) {
         currentPath.push_back(start);
     }
-    //if the goal is reached store the solution
     if (start == goal) {
         allPaths.push_back(currentPath);
         return;
     }
-    //mark current node as visited
     visitedNodes.insert(start);
 
     auto iter = graph.find(start);
     if (iter != graph.end()) {
         vector<string> neighbors = iter->second;
 
-        // Sorting neighbors to ensure lexicographical order in tie-breaks
         sort(neighbors.begin(), neighbors.end());
 
         for (size_t i = 0; i < neighbors.size(); i++) {

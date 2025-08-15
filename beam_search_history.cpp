@@ -8,7 +8,7 @@
 
 using namespace std;
 
-// Beam Search with History (weighted graph version)
+// Beam Search with History
 bool beamSearchWithHistory(
     const map<string, vector<pair<string,int>>> &graph,
     const string &start,
@@ -18,10 +18,9 @@ bool beamSearchWithHistory(
     const map<string, int> &heuristicMap
 ) {
     vector<vector<string>> queue = {{start}};
-    set<string> visited;  // History of visited nodes
+    set<string> visited;  
 
     while (!queue.empty()) {
-        // Sort paths by their heuristic score 
         sort(queue.begin(), queue.end(), [&](const vector<string>& a, const vector<string>& b) {
             return heuristicMap.at(a.back()) < heuristicMap.at(b.back()); 
         });
@@ -35,17 +34,15 @@ bool beamSearchWithHistory(
         for (const auto& path : queue) {
             string node = path.back();  
             
-            // Check if the node has already been visited globally
             if (visited.find(node) != visited.end()) {
-                continue;  // Skip if already visited
+                continue;  
             }
             
-            // Mark the current node as visited globally
             visited.insert(node);
 
             if (node == goal) {
                 currentPath = path;  
-                return true;  // Goal found
+                return true;  
             }
 
             auto it = graph.find(node);

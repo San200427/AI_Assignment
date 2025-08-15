@@ -16,12 +16,9 @@ bool depthLimitedSearch(
 ) {
     currentPath.push_back(currentNode);
 
-    // Goal check
     if (currentNode == goalNode) {
         return true;
     }
-
-    // Stop if limit reached
     if (limit <= 0) {
         currentPath.pop_back();
         return false;
@@ -31,11 +28,9 @@ bool depthLimitedSearch(
     if (it != graph.end()) {
         vector<string> neighbors = it->second;
 
-        // Lexicographical order for tie-breaking
         sort(neighbors.begin(), neighbors.end());
 
         for (const string &neighbor : neighbors) {
-            // Avoid revisiting nodes already in path
             if (find(currentPath.begin(), currentPath.end(), neighbor) == currentPath.end()) {
                 if (depthLimitedSearch(graph, neighbor, goalNode, limit - 1, currentPath)) {
                     return true;
@@ -44,7 +39,6 @@ bool depthLimitedSearch(
         }
     }
 
-    // Backtrack
     currentPath.pop_back();
     return false;
 }

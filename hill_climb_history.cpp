@@ -6,7 +6,7 @@
 #include <algorithm>
 
 using namespace std;
-
+//hill climbing + history
 bool hillClimbingSearch(
     const map<string, vector<pair<string,int>>> &graph,
     const string &start,
